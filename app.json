@@ -1,0 +1,39 @@
+
+{
+  "expo": {
+    "name": "Quran Global",
+    "slug": "quran-global",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "ios": {
+      "supportsTablet": true
+    },
+    "android": {
+      "adaptiveIcon": {
+        "backgroundColor": "#123f33"
+      }
+    },
+    "plugins": [
+      [
+        "expo-audio",
+        {
+          "enableBackgroundPlayback": true
+        }
+      ],
+      [
+        "expo-speech-recognition",
+        {
+          "microphonePermission": "Allow Quran Global to listen when you check your recitation.",
+          "speechRecognitionPermission": "Allow Quran Global to compare your Arabic reading with the selected ayah."
+        }
+      ],
+      [
+        "expo-splash-screen",
+        {
+          "backgroundColor": "#f8f6ef"
+        }
+      ]
+    ]
+  }
+}

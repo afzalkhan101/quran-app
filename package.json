@@ -1,0 +1,27 @@
+{
+  "name": "quran-global",
+  "version": "1.0.0",
+  "private": true,
+  "main": "node_modules/expo/AppEntry.js",
+  "scripts": {
+    "start": "expo start",
+    "android": "expo start --android",
+    "ios": "expo start --ios",
+    "web": "expo start --web"
+  },
+  "dependencies": {
+    "@expo/vector-icons": "*",
+    "@react-native-async-storage/async-storage": "2.2.0",
+    "expo": "~58.0.0",
+    "expo-asset": "~58.0.21",
+    "expo-audio": "*",
+    "expo-font": "~58.0.12",
+    "expo-speech": "~58.0.4",
+    "expo-speech-recognition": "~58.1.2",
+    "expo-splash-screen": "~58.0.14",
+    "expo-status-bar": "*",
+    "react": "19.3.0",
+    "react-native": "0.88.1",
+    "react-native-safe-area-context": "~5.11.1"
+  }
+}

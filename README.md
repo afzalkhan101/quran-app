@@ -1,56 +1,38 @@
-# Quran Global — React Native / Expo
+# Quran Global
 
-A native mobile implementation of the uploaded **Quran Global** HTML prototype. The visual direction is retained: deep Islamic green, warm ivory surfaces, gold accents, rounded cards, Arabic typography, and a compact bottom navigation.
+Quran Global is a React Native app built with Expo SDK 58. It includes all 114 Surahs in its directory, Arabic reading with an optional translation, a Mushaf-style Arabic Focus screen, four reciters, bookmarks, and Qaida lessons.
 
-## Features
-- Home dashboard and continue-reading shortcut
-- Surah directory (all 114 Surahs from AlQuran Cloud; fallback list if offline)
-- Arabic Quran text with selected translation (English, Bangla, Urdu, Hindi editions where available)
-- Ayah bookmarks persisted on device
-- Mishary Alafasy Surah audio streaming
-- Quran for Your Life topic cards
-- Light/dark mode, interface language and Arabic font size
-- Support/donation preview (payment is intentionally not connected)
+## Clone and run
 
-## APIs
-- Quran text and translations: [AlQuran Cloud API](https://alquran.cloud/api)
-- Quran recitation audio: [AlQuran Cloud CDN](https://alquran.cloud/cdn)
+Install Node.js and npm. The clean-clone check uses Node.js 26.13.1 and npm 11.20.0. Install Expo Go with support for Expo SDK 58 on your phone.
 
-No API key is required for these public endpoints. Quran translation and recitation rights remain with their respective translators and reciters. Review provider terms before commercial distribution.
+```bash
+git clone https://github.com/afzalkhan101/quran-app.git
+cd quran-app
+npm ci
+npm start -- --lan --go
+```
 
-## Run on MacBook M1 (wirelessly)
-1. Install Node.js LTS and VS Code.
-2. Extract the ZIP.
-3. In Terminal, enter the extracted project folder:
-   ```bash
-   cd ~/Downloads/QuranGlobal_ReactNative
-   ```
-   Adjust the path if you extracted it elsewhere.
-4. Install dependencies:
-   ```bash
-   npm install
-   npx expo install --fix
-   npx expo-doctor
-   ```
-5. Start Expo:
-   ```bash
-   npx expo start --tunnel
-   ```
-6. Install **Expo Go** on your Android phone or iPhone.
-7. Scan the QR code. Keep the Mac terminal running while testing.
+1. Connect the phone and computer to the same Wi-Fi network.
+2. Scan the QR code shown by Expo. On iPhone, use Camera. On Android, use Expo Go.
+3. Keep the terminal running while using the app. The terminal also shows the current LAN address.
 
-For same Wi-Fi, use `npx expo start --lan` instead of tunnel.
+`npm ci` installs the versions recorded in `package-lock.json`. No local `.env` file, API keys, or copied `node_modules` directory is required.
 
-## Important implementation notes
-- This project targets the Expo SDK version listed in `package.json`. If your installed Expo tooling reports a newer SDK, create a fresh project with `npx create-expo-app@latest` and copy `App.js`, `app.json`, and `package.json` into it, then run `npx expo install` for the packages.
-- The donation screen is a preview only. It does not collect payments. To accept real donations, integrate a verified payment gateway through a secure backend.
-- The Life topic verse descriptions are paraphrases, not full Quran translations. Open the linked Quran verse and trusted tafsir for full context.
-- Offline Quran text is not bundled; the Surah list has a small fallback, while reading and audio require internet.
+## What a fresh clone restores
+
+GitHub stores the app source, Expo configuration, dependency lockfile, Surah directory, and Qaida lesson data. Expo cache and installed dependencies are recreated locally. Bookmarks, reading position, and settings live in storage on the phone. A Git clone restores the project files, while a fresh app installation starts with fresh preferences.
+
+Before deleting a local checkout, run `git status --short --branch` and make sure there are no uncommitted changes or commits ahead of `origin/main`. Only work pushed to GitHub is available in a future clone.
+
+## Internet and native features
+
+The bundled Surah directory works without a catalog request. Quran text and translations come from AlQuran Cloud, and recitation audio comes from Quran.com and QuranicAudio. Reading streamed text and playing recordings require internet.
+
+Expo Go is for testing. Use a native development or release build to test speech recognition and sustained Android background recitation. The Expo configuration enables native background audio for builds of this app.
 
 ## Troubleshooting
-```bash
-npx expo start --clear
-npx expo-doctor
-npx expo install --fix
-```
-If Expo Go reports an SDK mismatch, use the SDK version supported by your installed Expo Go or create a fresh Expo project and migrate the source files.
+
+- If the phone cannot connect, check that both devices are on the same network and that the network allows device-to-device traffic. Restart Metro with `npm start -- --lan --go --clear` if its cache is stale.
+- If Expo Go reports an SDK mismatch, use a client that supports the SDK in `package.json` or an app-specific development build.
+- If GitHub asks for credentials, sign in with an account that can access the repository.
